@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif: Pendidikan Pancasila Kelas 6</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary-red: #d32f2f;
+            --primary-white: #ffffff;
+            --light-gray: #f5f5f5;
+            --border-color: #e0e0e0;
+            --text-main: #333333;
+            --correct: #388e3c;
+            --wrong: #d32f2f;
+            --accent: #1976d2;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--primary-white);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-red) 50%, #b71c1c 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid #ffeb3b;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .quiz-form {
+            padding: 30px;
+        }
+
+        .section-title {
+            background-color: #ffebee;
+            color: var(--primary-red);
+            padding: 10px 15px;
+            border-left: 5px solid var(--primary-red);
+            margin: 30px 0 20px;
+            font-weight: 600;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .literacy-box {
+            background-color: #e3f2fd;
+            border: 1px solid #90caf9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: #0d47a1;
+        }
+
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .badge-hots {
+            background-color: #ff9800;
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+            vertical-align: middle;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        /* Options styling */
+        .option-label {
+            display: block;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background-color: var(--light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #eeeeee;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            background: #fafafa;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #eee;
+        }
+
+        .match-premise {
+            flex: 1;
+            padding-right: 20px;
+        }
+
+        .match-select {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background-color: #b71c1c;
+        }
+
+        /* Result Area */
+        #result-area {
+            display: none;
+            padding: 30px;
+            text-align: center;
+            background-color: #f1f8e9;
+            border-top: 5px solid var(--correct);
+        }
+
+        .score-display {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--correct);
+            margin: 10px 0;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .feedback.correct { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; display: block;}
+        .feedback.wrong { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; display: block;}
+
+        /* Print styles for GitHub Pages clean look */
+        @media (max-width: 600px) {
+            .match-row { flex-direction: column; align-items: flex-start; }
+            .match-select { width: 100%; margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Kuis Profil Pelajar Pancasila</h1>
+        <p>Kelas VI - Menghormati, Menjaga, dan Melestarikan Keberagaman Budaya</p>
+    </div>
+
+    <form id="quizForm" class="quiz-form">
+        
+        <!-- BAGIAN 1: PILIHAN GANDA TUNGGAL -->
+        <div class="section-title">Bagian I: Pilihan Ganda Tunggal (Pilih 1 Jawaban Benar)</div>
+
+        <!-- Soal 1 -->
+        <div class="question-block">
+            <div class="literacy-box">
+                <strong>Teks 1:</strong> Andi yang beragama Islam, Binsar beragama Kristen, dan Cokorda beragama Hindu mendapat tugas kelompok dari sekolah. Mereka harus berdiskusi pada hari Minggu. Namun, Binsar harus pergi ke gereja pada Minggu pagi, sementara Cokorda ada ibadah di pura pada sore harinya.
+            </div>
+            <div class="question-text">1. Berdasarkan teks di atas, keputusan musyawarah yang paling tepat dan mencerminkan sikap toleransi adalah... <span class="badge-hots">HOTS</span></div>
+            <label class="option-label"><input type="radio" name="q1" value="A"> A. Memaksa Binsar tidak ke gereja agar tugas cepat selesai pagi hari.</label>
+            <label class="option-label"><input type="radio" name="q1" value="B"> B. Mengerjakan tugas pada Minggu siang setelah Binsar pulang gereja dan sebelum ibadah Cokorda.</label>
+            <label class="option-label"><input type="radio" name="q1" value="C"> C. Andi mengerjakan tugasnya sendirian karena malas mengatur jadwal dengan mereka.</label>
+            <label class="option-label"><input type="radio" name="q1" value="D"> D. Mengubah hari kerja kelompok meskipun melanggar batas waktu pengumpulan tugas dari guru.</label>
+            <div class="feedback" id="fb1"></div>
+        </div>
+
+        <!-- Soal 2 -->
+        <div class="question-block">
+            <div class="question-text">2. Menurut materi Pendidikan Pancasila, apa alasan utama generasi muda perlu memiliki pengetahuan tentang keragaman suku, agama, dan ras di Indonesia?</div>
+            <label class="option-label"><input type="radio" name="q2" value="A"> A. Agar bisa membandingkan suku mana yang paling hebat di Indonesia.</label>
+            <label class="option-label"><input type="radio" name="q2" value="B"> B. Agar mampu mengembangkan sikap toleransi, saling menghargai, dan bekerja sama.</label>
+            <label class="option-label"><input type="radio" name="q2" value="C"> C. Untuk dihafalkan saja agar mendapat nilai tinggi saat ujian sekolah.</label>
+            <label class="option-label"><input type="radio" name="q2" value="D"> D. Agar dapat hidup berkelompok hanya dengan orang-orang yang sukunya sama.</label>
+            <div class="feedback" id="fb2"></div>
+        </div>
+
+        <!-- Soal 3 -->
+        <div class="question-block">
+            <div class="literacy-box">
+                <strong>Teks 2:</strong> Di kelas VI baru saja kedatangan murid pindahan dari luar pulau bernama Edo. Edo memiliki logat bicara yang berbeda dan warna kulit yang lebih gelap. Saat jam istirahat, ada beberapa anak yang menertawakan cara bicara Edo.
+            </div>
+            <div class="question-text">3. Sebagai pelajar yang memiliki Profil Pelajar Pancasila dimensi "Berkebinekaan Global", tindakan apa yang sebaiknya kamu lakukan saat melihat kejadian tersebut? <span class="badge-hots">HOTS</span></div>
+            <label class="option-label"><input type="radio" name="q3" value="A"> A. Ikut tertawa bersama mereka karena memang logat Edo terdengar lucu.</label>
+            <label class="option-label"><input type="radio" name="q3" value="B"> B. Menjauhi Edo agar tidak ikut ditertawakan oleh teman-teman yang lain.</label>
+            <label class="option-label"><input type="radio" name="q3" value="C"> C. Menegur teman yang tertawa dan mengajak Edo bermain bersama untuk menunjukkan bahwa perbedaan itu biasa.</label>
+            <label class="option-label"><input type="radio" name="q3" value="D"> D. Melaporkan kepada guru tapi diam saja saat Edo sendirian.</label>
+            <div class="feedback" id="fb3"></div>
+        </div>
+
+        <!-- Soal 4 -->
+        <div class="question-block">
+            <div class="literacy-box">
+                <strong>Teks 3:</strong> Keluarga Pak RT selalu mengadakan diskusi rutin tiap akhir pekan. Anak-anak dibiasakan mendengarkan pendapat kakak atau adiknya tanpa menyela. Jika ada perbedaan pendapat mau liburan ke mana, mereka akan mengambil suara terbanyak tanpa ada yang marah.
+            </div>
+            <div class="question-text">4. Mengapa penerapan sikap menghormati seperti yang dilakukan Keluarga Pak RT harus dimulai sejak dari lingkungan keluarga dan sekolah dasar? <span class="badge-hots">HOTS</span></div>
+            <label class="option-label"><input type="radio" name="q4" value="A"> A. Agar menjadi pembiasaan yang baik saat mereka terjun ke masyarakat kelak.</label>
+            <label class="option-label"><input type="radio" name="q4" value="B"> B. Karena anak-anak tidak tahu cara berdiskusi di masyarakat.</label>
+            <label class="option-label"><input type="radio" name="q4" value="C"> C. Hanya untuk memenuhi peraturan yang dibuat oleh Kepala Desa setempat.</label>
+            <label class="option-label"><input type="radio" name="q4" value="D"> D. Agar mereka takut kepada orang tua dan guru.</label>
+            <div class="feedback" id="fb4"></div>
+        </div>
+
+        <!-- Soal 5 -->
+        <div class="question-block">
+            <div class="question-text">5. Salah satu bentuk implementasi sikap "menjaga perbedaan agama" di lingkungan sekolah adalah...</div>
+            <label class="option-label"><input type="radio" name="q5" value="A"> A. Mencampuradukkan ajaran berbagai agama saat berdoa.</label>
+            <label class="option-label"><input type="radio" name="q5" value="B"> B. Memilih-milih teman sebangku hanya yang seagama saja.</label>
+            <label class="option-label"><input type="radio" name="q5" value="C"> C. Memberikan waktu dan ruang bagi teman berbeda agama untuk beribadah saat jam istirahat.</label>
+            <label class="option-label"><input type="radio" name="q5" value="D"> D. Memaksa teman dari agama lain untuk mengikuti kegiatan ibadah agama kita.</label>
+            <div class="feedback" id="fb5"></div>
+        </div>
+
+
+        <!-- BAGIAN 2: PILIHAN GANDA KOMPLEKS -->
+        <div class="section-title">Bagian II: Pilihan Ganda Kompleks (Pilih 2 atau lebih jawaban yang benar)</div>
+
+        <!-- Soal 6 -->
+        <div class="question-block">
+            <div class="question-text">6. Dari pernyataan di bawah ini, manakah yang termasuk ke dalam tujuan pembelajaran terkait keberagaman budaya? (Pilih 2 jawaban)</div>
+            <label class="option-label"><input type="checkbox" name="q6" value="A"> A. Mengidentifikasi kesamaan dengan orang lain sebagai perekat persatuan.</label>
+            <label class="option-label"><input type="checkbox" name="q6" value="B"> B. Menonjolkan keunggulan budaya daerah sendiri di atas budaya lain.</label>
+            <label class="option-label"><input type="checkbox" name="q6" value="C"> C. Mengaplikasikan sikap toleransi terhadap keberagaman.</label>
+            <label class="option-label"><input type="checkbox" name="q6" value="D"> D. Menghindari interaksi dengan masyarakat yang berbeda ras.</label>
+            <div class="feedback" id="fb6"></div>
+        </div>
+
+        <!-- Soal 7 -->
+        <div class="question-block">
+            <div class="literacy-box">
+                <strong>Teks 4:</strong> Terjadi musibah tanah longsor di desa seberang. Siswa SD Nusantara yang terdiri dari berbagai macam suku dan agama segera mengumpulkan dana dan pakaian layak pakai. Mereka membagikan bantuan tersebut secara merata tanpa melihat latar belakang suku atau agama para korban.
+            </div>
+            <div class="question-text">7. Nilai-nilai materi esensial apa saja yang dipraktikkan oleh Siswa SD Nusantara pada teks di atas? (Pilih 2 jawaban) <span class="badge-hots">HOTS</span></div>
+            <label class="option-label"><input type="checkbox" name="q7" value="A"> A. Menunjukkan kepedulian sosial di tengah masyarakat.</label>
+            <label class="option-label"><input type="checkbox" name="q7" value="B"> B. Praktik kerja sama antarperbedaan untuk kebaikan bersama.</label>
+            <label class="option-label"><input type="checkbox" name="q7" value="C"> C. Melestarikan kesenian budaya lokal di daerah bencana.</label>
+            <label class="option-label"><input type="checkbox" name="q7" value="D"> D. Berdebat untuk menentukan suku mana yang paling banyak menyumbang.</label>
+            <div class="feedback" id="fb7"></div>
+        </div>
+
+        <!-- Soal 8 -->
+        <div class="question-block">
+            <div class="question-text">8. Dimensi Profil Pelajar Pancasila yang dikembangkan dalam Bab 5 tentang keberagaman ini adalah... (Pilih 2 jawaban)</div>
+            <label class="option-label"><input type="checkbox" name="q8" value="A"> A. Mandiri</label>
+            <label class="option-label"><input type="checkbox" name="q8" value="B"> B. Berakhlak mulia</label>
+            <label class="option-label"><input type="checkbox" name="q8" value="C"> C. Bernalar kritis</label>
+            <label class="option-label"><input type="checkbox" name="q8" value="D"> D. Berkebinekaan global</label>
+            <div class="feedback" id="fb8"></div>
+        </div>
+
+        <!-- Soal 9 -->
+        <div class="question-block">
+            <div class="literacy-box">
+                <strong>Teks 5:</strong> Sekolah mengadakan pameran budaya. Namun, stan makanan tradisional sepi pengunjung karena banyak siswa lebih suka membeli makanan cepat saji (fast food). Sekelompok siswa kelas VI berinisiatif membagikan sampel gratis makanan tradisional tersebut sambil menjelaskan sejarah unik makanannya.
+            </div>
+            <div class="question-text">9. Tindakan sekelompok siswa kelas VI tersebut mencerminkan sikap... (Pilih 2 jawaban) <span class="badge-hots">HOTS</span></div>
+            <label class="option-label"><input type="checkbox" name="q9" value="A"> A. Melestarikan keberagaman budaya bangsa.</label>
+            <label class="option-label"><input type="checkbox" name="q9" value="B"> B. Memaksa orang lain untuk menyukai budaya tertentu.</label>
+            <label class="option-label"><input type="checkbox" name="q9" value="C"> C. Mencari keuntungan pribadi dari acara sekolah.</label>
+            <label class="option-label"><input type="checkbox" name="q9" value="D"> D. Mengedukasi teman-teman untuk bangga pada warisan budaya daerah.</label>
+            <div class="feedback" id="fb9"></div>
+        </div>
+
+
+        <!-- BAGIAN 3: ISIAN SINGKAT -->
+        <div class="section-title">Bagian III: Isian Singkat</div>
+
+        <!-- Soal 10 -->
+        <div class="question-block">
+            <div class="question-text">10. Sikap saling menghargai, membiarkan, dan tidak memaksakan kehendak kepada orang lain yang berbeda agama atau budaya disebut sikap...</div>
+            <input type="text" id="q10" placeholder="Ketik jawaban di sini (1 kata)">
+            <div class="feedback" id="fb10"></div>
+        </div>
+
+        <!-- Soal 11 -->
+        <div class="question-block">
+            <div class="question-text">11. Menurut materi esensial, mempraktikkan kerja sama untuk kebaikan bersama (seperti gotong royong dengan teman beda suku) merupakan salah satu puncak dari sikap...</div>
+            <input type="text" id="q11" placeholder="Ketik jawaban di sini (1 kata)">
+            <div class="feedback" id="fb11"></div>
+        </div>
+
+        <!-- Soal 12 -->
+        <div class="question-block">
+            <div class="literacy-box">
+                <strong>Teks 6:</strong> Budi menyadari bahwa meskipun warna kulitnya berbeda dengan teman-teman dari daerah lain, mereka semua memiliki hak yang sama sebagai warga negara Indonesia dan manusia ciptaan Tuhan.
+            </div>
+            <div class="question-text">12. Berdasarkan indikator pengembangan Profil Pelajar Pancasila, kesadaran Budi berfungsi untuk mengidentifikasi "kesamaan dengan orang lain" sebagai alat pemersatu atau... keberagaman. <span class="badge-hots">HOTS</span></div>
+            <input type="text" id="q12" placeholder="Ketik jawaban di sini (1 kata)">
+            <div class="feedback" id="fb12"></div>
+        </div>
+
+
+        <!-- BAGIAN 4: MENJODOHKAN -->
+        <div class="section-title">Bagian IV: Menjodohkan (Pilih pasangan yang tepat)</div>
+        <p style="font-size:0.9rem; color:#666; margin-bottom: 20px;">Pilihlah konsep yang tepat untuk setiap kegiatan di bawah ini.</p>
+
+        <!-- Soal 13 -->
+        <div class="question-block">
+            <div class="match-row">
+                <div class="match-premise">13. Mempelajari dan mempraktikkan tarian daerah dari provinsi lain di sekolah.</div>
+                <select id="q13" class="match-select">
+                    <option value="">-- Pilih Jawaban --</option>
+                    <option value="A">A. Kepedulian Sosial & Kerja Sama</option>
+                    <option value="B">B. Melestarikan Keberagaman Budaya</option>
+                    <option value="C">C. Toleransi Beragama</option>
+                </select>
+            </div>
+            <div class="feedback" id="fb13"></div>
+        </div>
+
+        <!-- Soal 14 -->
+        <div class="question-block">
+            <div class="match-row">
+                <div class="match-premise">14. Mengumpulkan donasi untuk panti asuhan bersama teman-teman yang berbeda agama dan suku. <span class="badge-hots">HOTS</span></div>
+                <select id="q14" class="match-select">
+                    <option value="">-- Pilih Jawaban --</option>
+                    <option value="A">A. Kepedulian Sosial & Kerja Sama</option>
+                    <option value="B">B. Melestarikan Keberagaman Budaya</option>
+                    <option value="C">C. Toleransi Beragama</option>
+                </select>
+            </div>
+            <div class="feedback" id="fb14"></div>
+        </div>
+
+        <!-- Soal 15 -->
+        <div class="question-block">
+            <div class="match-row">
+                <div class="match-premise">15. Tidak membuat kegaduhan saat umat beragama lain sedang menjalankan ibadahnya di tempat ibadah mereka.</div>
+                <select id="q15" class="match-select">
+                    <option value="">-- Pilih Jawaban --</option>
+                    <option value="A">A. Kepedulian Sosial & Kerja Sama</option>
+                    <option value="B">B. Melestarikan Keberagaman Budaya</option>
+                    <option value="C">C. Toleransi Beragama</option>
+                </select>
+            </div>
+            <div class="feedback" id="fb15"></div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="calculateScore()">KUMPULKAN & LIHAT NILAI</button>
+    </form>
+
+    <div id="result-area">
+        <h2>KUIS SELESAI!</h2>
+        <p>Nilai Akhir Kamu:</p>
+        <div class="score-display" id="finalScore">0</div>
+        <p id="scoreMessage"></p>
+        <button type="button" class="submit-btn" style="width: auto; margin-top: 10px;" onclick="location.reload()">Coba Lagi</button>
+    </div>
+</div>
+
+<script>
+    function calculateScore() {
+        let score = 0;
+        let totalQuestions = 15;
+
+        // Kunci Jawaban
+        const answers = {
+            q1: 'B',
+            q2: 'B',
+            q3: 'C',
+            q4: 'A',
+            q5: 'C',
+            q6: ['A', 'C'],
+            q7: ['A', 'B'],
+            q8: ['B', 'D'],
+            q9: ['A', 'D'],
+            q10: ['toleransi'],
+            q11: ['menghormati'],
+            q12: ['perekat'],
+            q13: 'B',
+            q14: 'A',
+            q15: 'C'
+        };
+
+        // --- CEK Pilihan Ganda Tunggal ---
+        for (let i = 1; i <= 5; i++) {
+            let qName = 'q' + i;
+            let selected = document.querySelector(`input[name="${qName}"]:checked`);
+            let feedback = document.getElementById(`fb${i}`);
+            
+            if (selected) {
+                if (selected.value === answers[qName]) {
+                    score++;
+                    feedback.innerHTML = "✅ Benar!";
+                    feedback.className = "feedback correct";
+                } else {
+                    feedback.innerHTML = `❌ Salah. Jawaban yang benar adalah <strong>${answers[qName]}</strong>.`;
+                    feedback.className = "feedback wrong";
+                }
+            } else {
+                feedback.innerHTML = "⚠️ Anda belum menjawab soal ini.";
+                feedback.className = "feedback wrong";
+            }
+        }
+
+        // --- CEK Pilihan Ganda Kompleks (Skor 1 jika ceklis benar semua dan tidak ada yg salah) ---
+        for (let i = 6; i <= 9; i++) {
+            let qName = 'q' + i;
+            let checkboxes = document.querySelectorAll(`input[name="${qName}"]:checked`);
+            let feedback = document.getElementById(`fb${i}`);
+            let selectedVals = Array.from(checkboxes).map(cb => cb.value);
+            
+            // Urutkan array untuk perbandingan
+            selectedVals.sort();
+            let correctAns = answers[qName].sort();
+            
+            if (JSON.stringify(selectedVals) === JSON.stringify(correctAns)) {
+                score++;
+                feedback.innerHTML = "✅ Benar!";
+                feedback.className = "feedback correct";
+            } else {
+                feedback.innerHTML = `❌ Kurang tepat. Jawaban yang benar adalah <strong>${correctAns.join(', ')}</strong>.`;
+                feedback.className = "feedback wrong";
+            }
+        }
+
+        // --- CEK Isian Singkat ---
+        for (let i = 10; i <= 12; i++) {
+            let qName = 'q' + i;
+            let inputVal = document.getElementById(qName).value.trim().toLowerCase();
+            let feedback = document.getElementById(`fb${i}`);
+            
+            if (answers[qName].includes(inputVal) && inputVal !== "") {
+                score++;
+                feedback.innerHTML = "✅ Benar!";
+                feedback.className = "feedback correct";
+            } else {
+                feedback.innerHTML = `❌ Salah. Jawaban yang tepat adalah: <strong>${answers[qName][0]}</strong>.`;
+                feedback.className = "feedback wrong";
+            }
+        }
+
+        // --- CEK Menjodohkan ---
+        for (let i = 13; i <= 15; i++) {
+            let qName = 'q' + i;
+            let selectVal = document.getElementById(qName).value;
+            let feedback = document.getElementById(`fb${i}`);
+            
+            if (selectVal === answers[qName]) {
+                score++;
+                feedback.innerHTML = "✅ Tepat!";
+                feedback.className = "feedback correct";
+            } else {
+                feedback.innerHTML = `❌ Salah. Pasangan yang tepat adalah <strong>${answers[qName]}</strong>.`;
+                feedback.className = "feedback wrong";
+            }
+        }
+
+        // Hitung Nilai Akhir (Skala 100)
+        let finalScore = Math.round((score / totalQuestions) * 100);
+        
+        // Sembunyikan form, tampilkan hasil
+        document.getElementById('quizForm').style.display = 'none';
+        let resultArea = document.getElementById('result-area');
+        resultArea.style.display = 'block';
+        
+        document.getElementById('finalScore').innerText = finalScore;
+        
+        let msg = document.getElementById('scoreMessage');
+        if (finalScore >= 85) {
+            msg.innerHTML = "Luar Biasa! Kamu sangat memahami nilai-nilai Profil Pelajar Pancasila! 🌟";
+        } else if (finalScore >= 70) {
+            msg.innerHTML = "Bagus! Pemahamanmu tentang keberagaman sudah baik. Terus tingkatkan! 👍";
+        } else {
+            msg.innerHTML = "Jangan menyerah! Ayo pelajari lagi materi tentang sikap toleransi dan keberagaman. 📚";
+        }
+
+        // Scroll ke atas
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
